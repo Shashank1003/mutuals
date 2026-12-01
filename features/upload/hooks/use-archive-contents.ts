@@ -1,5 +1,5 @@
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 
 import { useCategoryFiles } from "@/components/category-files-provider";
 import { detectExportDetails } from "@/lib/export-details";
@@ -27,6 +27,7 @@ export function useArchiveContents(isPart: boolean) {
   const { addUpload, addPart } = useCategoryFiles();
   const [result, setResult] = useState<ArchiveResult | null>(null);
   const [isReading, setIsReading] = useState(false);
+  const [isOpening, startOpening] = useTransition();
 
   /** Calls `onUpload` once the file has been uploaded. */
   async function readArchive(file: File, onUpload: () => void) {
@@ -42,7 +43,7 @@ export function useArchiveContents(isPart: boolean) {
     if (message === null) {
       setResult(newResult);
       onUpload();
-      router.push("/categories");
+      startOpening(() => router.push("/categories"));
     } else {
       setResult({ file, status: "error", message });
     }
@@ -75,7 +76,8 @@ export function useArchiveContents(isPart: boolean) {
     return null;
   }
 
-  return { result, isReading, readArchive };
+  // It isn't finished until the next page has opened.
+  return { result, isReading: isReading || isOpening, readArchive };
 }
 
 /** Ignores future dates, because every later export would look older. */

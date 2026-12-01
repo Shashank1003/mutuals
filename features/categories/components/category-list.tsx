@@ -38,7 +38,8 @@ export function CategoryList() {
               ? "There are no files in a followers_and_following folder in your upload."
               : "Upload your file to see your lists here."
           }
-          href="/"
+          // With an upload, the home page doesn't have the form.
+          href={categoryFiles ? "/add-export" : "/"}
           linkText={categoryFiles ? "Upload a different file" : "Upload a file"}
         />
         {history.length > 0 && <FollowerHistory />}

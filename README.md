@@ -16,6 +16,8 @@ run `npm run lint:fix`, then `npm run format`.
 
 ```text
 app/                  Routes only, with one folder per page
+  icon.svg            The browser tab icon. favicon.ico and apple-icon.png are
+                      made from it
   layout.tsx          Shared by every page, including the top bar
   not-found.tsx       Shown when a page doesn't exist
   (home)/page.tsx     The home page, served at /

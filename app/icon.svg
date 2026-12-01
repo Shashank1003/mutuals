@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <title>Mutuals</title>
+  <!--
+    The logo's "m", in the colors of its linked letters. They match
+    styles/theme.css: background, primary and accent. The tile makes it easy to
+    see on light and dark tabs. At 16px, its straight lines are exactly 2px wide.
+
+    If this changes, remake favicon.ico and apple-icon.png from it. The Apple
+    icon's tile has square corners, because iPhones round them.
+  -->
+  <defs>
+    <linearGradient id="m" x1="4" x2="28" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0.1" stop-color="#ff856e" />
+      <stop offset="0.9" stop-color="#fbc592" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="#100a0d" />
+  <path stroke="url(#m)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M6 23V14a5 5 0 0 1 10 0V23M16 14a5 5 0 0 1 10 0V23" />
+</svg>

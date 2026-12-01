@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { PageNav } from "@/components/page-nav";
 import { PageShell } from "@/components/page-shell";
 import { CategoryList } from "@/features/categories/components/category-list";
-import { UploadControl } from "@/features/categories/components/upload-control";
 
 const TITLE = "Your connections";
 const DESCRIPTION =
@@ -18,7 +17,6 @@ export default function Categories() {
       nav={<PageNav current={TITLE} />}
       title={TITLE}
       description={DESCRIPTION}
-      action={<UploadControl />}
     >
       <CategoryList />
     </PageShell>

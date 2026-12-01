@@ -41,8 +41,6 @@ interface PageHeaderProps {
   description?: string;
   /** A short detail to show next to the title, such as a count. */
   badge?: string;
-  /** A control to show on the right, beside the title. */
-  action?: ReactNode;
   className?: string;
 }
 
@@ -52,7 +50,6 @@ export function PageHeader({
   title,
   description,
   badge,
-  action,
   className,
 }: PageHeaderProps) {
   const heading = (
@@ -63,20 +60,7 @@ export function PageHeader({
 
   return (
     <header className={cn("mb-6 sm:mb-8", className)}>
-      {action ? (
-        <div className="flex items-center justify-between gap-2 sm:gap-6">
-          {/* On phones, if the control is there, the title is as wide as its
-              longest word. Words aren't split, and the control gets the rest
-              of the space. */}
-          <PageHeading
-            id={id}
-            className="max-sm:shrink-0 max-sm:wrap-break-word max-sm:not-only:w-min max-sm:only:shrink sm:min-w-0"
-          >
-            {title}
-          </PageHeading>
-          {action}
-        </div>
-      ) : badge ? (
+      {badge ? (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {heading}
           <p className="rounded-full border bg-muted px-3 py-1 text-sm font-medium text-primary tabular-nums">

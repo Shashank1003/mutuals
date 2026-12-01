@@ -9,8 +9,8 @@
   /* Keeps space for the scrollbar, so content doesn't move between pages. */
   html {
     scrollbar-gutter: stable;
-    /* The height of both top bars, so they don't cover what's scrolled to. */
-    scroll-padding-top: 7.5rem;
+    /* The height of SiteHeader and PageNav, so they don't cover what's scrolled to. */
+    scroll-padding-top: 8rem;
   }
 
   /* Avoids leaving one word on the last line, if the browser supports it. */

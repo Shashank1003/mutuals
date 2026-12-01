@@ -1,9 +1,6 @@
 "use client";
 
-import type { SyntheticEvent } from "react";
-
-import { useArchiveContents } from "../hooks/use-archive-contents";
-import { useArchiveFile } from "../hooks/use-archive-file";
+import { useUploadForm } from "../hooks/use-upload-form";
 // Uncomment this to show "What's inside" again, along with the part below.
 // import { ArchiveContents } from "./archive-contents";
 import { FileDropzone } from "./file-dropzone";
@@ -15,25 +12,19 @@ interface UploadFormProps {
 }
 
 export function UploadForm({ isPart = false }: UploadFormProps) {
-  const { file, error, selectFile, rejectMultiple, removeFile } =
-    useArchiveFile();
-  const { result, isReading, readArchive } = useArchiveContents(isPart);
+  return <UploadFormView {...useUploadForm(isPart)} />;
+}
 
-  function handleSubmit(event: SyntheticEvent) {
-    event.preventDefault();
-
-    if (file) {
-      // Next.js keeps this page while it's hidden, so clear the file. Otherwise,
-      // it would still be selected next time.
-      void readArchive(file, removeFile);
-    }
-  }
-
-  // Hide the result if its file has been removed or replaced.
-  const visibleResult = result?.file === file ? result : null;
-  const message =
-    error ?? (visibleResult?.status === "error" ? visibleResult.message : null);
-
+/** For components that need to know what the form is doing. */
+export function UploadFormView({
+  file,
+  message,
+  isReading,
+  selectFile,
+  rejectMultiple,
+  removeFile,
+  handleSubmit,
+}: ReturnType<typeof useUploadForm>) {
   return (
     <form
       onSubmit={handleSubmit}

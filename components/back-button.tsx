@@ -13,9 +13,9 @@ interface BackButtonProps {
 }
 
 /**
- * Goes to the previous page, but never leaves the site. It's always visible: in
- * PageNav's bar on large screens, or in SiteHeader's bar on smaller ones. The
- * breadcrumbs depend on its position and width on large screens.
+ * Goes to the previous page, but never leaves the site. It's before the
+ * breadcrumbs in PageNav. On phones, the margin lines the arrow up with the
+ * content, because the button is wider than the arrow.
  */
 export function BackButton({ fallbackHref }: BackButtonProps) {
   const router = useRouter();
@@ -34,7 +34,7 @@ export function BackButton({ fallbackHref }: BackButtonProps) {
     <button
       type="button"
       onClick={handleClick}
-      className="group fixed top-2.5 left-4 z-40 inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full border bg-background text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary sm:left-8 sm:px-4 lg:top-17.5 lg:w-24"
+      className="group inline-flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg text-sm font-semibold text-foreground transition-colors hover:text-primary max-sm:-ml-3"
     >
       <svg
         aria-hidden="true"
@@ -44,7 +44,7 @@ export function BackButton({ fallbackHref }: BackButtonProps) {
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="size-4 text-primary transition-transform duration-300 ease-out group-hover:-translate-x-1 motion-reduce:transition-none"
+        className="size-5 text-primary transition-transform duration-300 ease-out group-hover:-translate-x-1 motion-reduce:transition-none"
       >
         <path d="M20 12H4m0 0 6-6m-6 6 6 6" />
       </svg>
