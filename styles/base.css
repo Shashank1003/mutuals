@@ -1,0 +1,30 @@
+/* Defaults for plain HTML elements. Utility classes always override these. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  /* Keeps space for the scrollbar, so content doesn't move between pages. */
+  html {
+    scrollbar-gutter: stable;
+    /* The height of both top bars, so they don't cover what's scrolled to. */
+    scroll-padding-top: 7.5rem;
+  }
+
+  /* Avoids leaving one word on the last line, if the browser supports it. */
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}

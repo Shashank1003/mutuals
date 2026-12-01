@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# followers_fe
 
-## Getting Started
-
-First, run the development server:
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Before committing, run `npm run check`. To fix what can be fixed automatically,
+run `npm run lint:fix`, then `npm run format`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```text
+app/                  Routes only, with one folder per page
+  layout.tsx          Shared by every page, including the top bar
+  not-found.tsx       Shown when a page doesn't exist
+  (home)/page.tsx     The home page, served at /
+  add-export/page.tsx Adds an export to the history, served at /add-export
+  add-part/page.tsx   Adds another .zip from a split export, served at /add-part
+  categories/
+    layout.tsx        Shares the lists between the pages below
+    page.tsx          Your connections, served at /categories
+    [list]/page.tsx   One list, such as /categories/fans
+  guide/page.tsx      How to export from Instagram, served at /guide
+features/             One folder per feature
+  categories/         The followers and following files, and the people in them
+  guide/              How to export data from Instagram
+  upload/
+    components/       The feature's UI
+    hooks/            State and behavior
+    utils/            Helper functions
+components/           UI and state shared by several pages or features
+lib/                  General helpers and browser storage for the whole app
+  people/             Reads the people in Instagram's files
+public/               Static files, such as the logo (mutuals-logo.svg)
+styles/               Global styles and design tokens
+```
 
-To learn more about Next.js, take a look at the following resources:
+| To add               | Put it in                        |
+| -------------------- | -------------------------------- |
+| A page at `/reports` | `app/reports/page.tsx`           |
+| UI for one feature   | `features/<feature>/components/` |
+| A hook or helper     | The feature's `hooks/`, `utils/` |
+| UI shared by several | `components/`                    |
+| A general helper     | `lib/`                           |
+| A list's name        | `lib/misc.ts`                    |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Keep pages small: they arrange features, and features do the work.
+- Only create the folders you need, and name files in `kebab-case`.
+- Folders in parentheses, such as `(home)`, aren't part of the URL. Use them to
+  group related pages, such as `app/(account)/settings/page.tsx` for `/settings`.
+- Imports only go one way: `app` → `features` → `components` → `lib`. Features
+  can't import each other, so move anything they share to `components/` or
+  `lib/`.
+- ESLint enforces the import rules and rejects code files in `app/` that aren't
+  Next.js route files.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Future plans
 
-## Deploy on Vercel
+Ideas that haven't been built yet are in [FUTURE_PLANS.md](FUTURE_PLANS.md).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Styling
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app uses Tailwind CSS v4, which is configured in CSS, so there is no
+`tailwind.config` file. The Tailwind loader is set up in `next.config.ts`.
+
+| File                 | Purpose                                      |
+| -------------------- | -------------------------------------------- |
+| `styles/globals.css` | Entry point. Imports and scan exclusions.    |
+| `styles/theme.css`   | Design tokens: colors and fonts.             |
+| `styles/base.css`    | Default styles for plain HTML elements.      |
+| `lib/cn.ts`          | Combines class names and resolves conflicts. |
+
+- Use color tokens such as `bg-primary` and `text-muted-foreground`. ESLint
+  rejects palette colors such as `bg-indigo-600`. The app is dark only, so
+  don't use `dark:` variants.
+- To add or change a color, edit `styles/theme.css`.
+- Use `cn()` for conditional classes and for components that accept a
+  `className`: `cn("p-4", isActive && "bg-muted", className)`.
+- Write full class names. Tailwind can't detect names built from pieces, such as
+  `` `bg-${color}` ``.
+
+Use the same sizes and spacing on every page, so it's clear what belongs to
+what. Headings are in `components/headings.tsx`:
+
+| Level                  | Text                   | Space below             |
+| ---------------------- | ---------------------- | ----------------------- |
+| Page heading           | `PageHeader`           | Included                |
+| Section heading        | `SectionHeading`       | `mb-4`                  |
+| Section                |                        | `mt-10 sm:mt-12` (next) |
+| Item, such as a person | `text-base sm:text-lg` | `space-y-3` (list)      |
+
+Use `rounded-3xl` for large panels, `rounded-2xl` for the items in a list and
+full-width buttons, and `rounded-full` for other buttons. Buttons are at least
+44px tall (`min-h-11`).

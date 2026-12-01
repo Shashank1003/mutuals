@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="502" height="98" viewBox="0 0 502 98" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="mutuals-logo-title">
+  <title id="mutuals-logo-title">Mutuals</title>
+  <!--
+    The "t" links the two "u"s, like two people who follow each other.
+    The letters are drawn as lines, so no font is needed. It's for dark
+    backgrounds, and its colors match styles/theme.css: foreground, primary and
+    accent.
+  -->
+  <defs>
+    <linearGradient id="mutuals-logo-link" x1="133" x2="313" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0.3" stop-color="#ff856e" />
+      <stop offset="0.7" stop-color="#fbc592" />
+    </linearGradient>
+  </defs>
+  <g stroke="#f8f2ee">
+    <!-- m -->
+    <path d="M7 91V59a24 24 0 0 1 48 0V91M55 59a24 24 0 0 1 48 0V91" />
+    <!-- t, without its crossbar -->
+    <path d="M223 7V75a16 16 0 0 0 16 16" />
+    <!-- a -->
+    <path d="M396 63a28 28 0 1 1-56 0a28 28 0 1 1 56 0M396 35V91" />
+    <!-- l -->
+    <path d="M427 7V91" />
+    <!-- s -->
+    <path d="M494 35H472a14 14 0 0 0 0 28H481a14 14 0 0 1 0 28H458" />
+  </g>
+  <!-- Both "u"s and the crossbar, as one line -->
+  <path stroke="url(#mutuals-logo-link)" d="M133 35V67a24 24 0 0 0 48 0V45a10 10 0 0 1 10-10H255a10 10 0 0 1 10 10V67a24 24 0 0 0 48 0V35" />
+</svg>
