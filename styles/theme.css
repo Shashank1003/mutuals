@@ -1,0 +1,75 @@
+/*
+ * Design tokens: the single source of truth for the app's look.
+ * The app is dark only.
+ *
+ * To add a color:
+ *   1. Set its value in :root.
+ *   2. Expose it in the theme block below as --color-<name>.
+ * It is then available as bg-<name>, text-<name>, border-<name> and so on.
+ *
+ * The comments give each color a descriptive name (not a CSS color name) and
+ * its hex value. Update them when you change a color. "About" means the color
+ * is slightly too vivid for an exact hex value.
+ *
+ * A "-foreground" color is for content placed on top of its matching color.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Warm near-black surfaces. */
+  --background: oklch(0.155 0.012 350); /* Plum black, #100a0d */
+  --foreground: oklch(0.965 0.008 60); /* Warm off-white, #f8f2ee */
+
+  --card: oklch(0.195 0.014 350); /* Dark plum, #1a1216 */
+  --card-foreground: oklch(0.965 0.008 60); /* Warm off-white, #f8f2ee */
+
+  --muted: oklch(0.245 0.016 350); /* Plum charcoal, #271d21 */
+  --muted-foreground: oklch(0.74 0.018 20); /* Rosy gray, #b6a7a6 */
+
+  /* Coral, with peach as its softer companion. */
+  --primary: oklch(0.75 0.155 32); /* Coral, about #ff856e */
+  --primary-foreground: oklch(0.18 0.03 20); /* Red-black, #1d0c0c */
+  --accent: oklch(0.86 0.09 65); /* Peach, #fbc592 */
+
+  --success: oklch(0.82 0.13 165); /* Mint green, #65dfaf */
+  --success-foreground: oklch(0.18 0.03 165); /* Green-black, #04160e */
+
+  --danger: oklch(0.74 0.16 12); /* Rose pink, #fe7b90 */
+  --danger-foreground: oklch(0.18 0.03 12); /* Rose-black, #1d0c0e */
+
+  --border: oklch(0.31 0.018 350); /* Plum gray, #382d32 */
+  --ring: oklch(0.86 0.09 65); /* Peach, #fbc592 */
+}
+
+/* `inline` makes utilities point straight at the variables above. */
+@theme inline {
+  /* The font is loaded in app/layout.tsx. */
+  --font-sans:
+    var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  /*
+   * Avatars. Each one sets its own --avatar-hue, from 0 to 359. These can't be
+   * in :root, because it would use the same hue for all of them. Only the hue
+   * changes, so the text is always easy to read.
+   */
+  --color-avatar-from: oklch(0.76 0.14 var(--avatar-hue));
+  --color-avatar-to: oklch(0.86 0.09 calc(var(--avatar-hue) + 40));
+  --color-avatar-foreground: oklch(0.18 0.03 var(--avatar-hue));
+}

@@ -1,5 +1,35 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# private Instagram data: never commit exports, zipped or not
+/ig_zips/
+*.zip
+instagram-*/
+followers_and_following/
+followers*.json
+following*.json
+follower-history-backup*.json
+
+# env files, except the example, which must never have real values
+.env*
+!.env.example
+
+# keys and credentials (.npmrc can have an npm token)
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.npmrc
+
+# local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+dump*.sql
+
 # dependencies
 /node_modules
 /.pnp
@@ -12,6 +42,8 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
 
 # next.js
 /.next/
@@ -20,19 +52,12 @@
 # production
 /build
 
-# misc
-.DS_Store
-*.pem
-
-# debug
+# logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
-
-# local env files
-.env*.local
-.env
 
 # vercel
 .vercel
@@ -46,3 +71,11 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# editors, tools and operating systems
+.idea/
+.vscode/
+*.swp
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
