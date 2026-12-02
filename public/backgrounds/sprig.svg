@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1000">
+  <!-- Grove's branch, with coral berries. -->
+  <path fill="none" stroke="#2f543a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M300 990 306 945 311 900 317 855 322 810 326 765 331 720 334 675 337 630 339 585 341 540 342 495 341 450 340 405 339 360 336 315 332 270 328 225 323 180 317 135 311 90"/>
+  <path fill="#2f543a" transform="translate(316 864) rotate(-59)" d="M0 0C-64 -64 -64 -159 0 -212C64 -159 64 -64 0 0Z"/>
+  <path fill="#587a5f" transform="translate(316 882) rotate(59)" d="M0 0C-64 -64 -64 -159 0 -212C64 -159 64 -64 0 0Z"/>
+  <path fill="#587a5f" transform="translate(326 770) rotate(-57)" d="M0 0C-60 -60 -60 -149 0 -199C60 -149 60 -60 0 0Z"/>
+  <path fill="#8aa389" transform="translate(326 788) rotate(57)" d="M0 0C-60 -60 -60 -149 0 -199C60 -149 60 -60 0 0Z"/>
+  <path fill="#8aa389" transform="translate(334 675) rotate(-54)" d="M0 0C-56 -56 -56 -139 0 -186C56 -139 56 -56 0 0Z"/>
+  <path fill="#2f543a" transform="translate(334 693) rotate(54)" d="M0 0C-56 -56 -56 -139 0 -186C56 -139 56 -56 0 0Z"/>
+  <path fill="#2f543a" transform="translate(340 580) rotate(-52)" d="M0 0C-52 -52 -52 -129 0 -172C52 -129 52 -52 0 0Z"/>
+  <path fill="#587a5f" transform="translate(340 598) rotate(52)" d="M0 0C-52 -52 -52 -129 0 -172C52 -129 52 -52 0 0Z"/>
+  <path fill="#587a5f" transform="translate(342 486) rotate(-50)" d="M0 0C-48 -48 -48 -119 0 -159C48 -119 48 -48 0 0Z"/>
+  <path fill="#8aa389" transform="translate(342 504) rotate(50)" d="M0 0C-48 -48 -48 -119 0 -159C48 -119 48 -48 0 0Z"/>
+  <path fill="#8aa389" transform="translate(340 392) rotate(-47)" d="M0 0C-44 -44 -44 -109 0 -146C44 -109 44 -44 0 0Z"/>
+  <path fill="#2f543a" transform="translate(340 410) rotate(47)" d="M0 0C-44 -44 -44 -109 0 -146C44 -109 44 -44 0 0Z"/>
+  <path fill="#2f543a" transform="translate(335 297) rotate(-45)" d="M0 0C-40 -40 -40 -99 0 -133C40 -99 40 -40 0 0Z"/>
+  <path fill="#587a5f" transform="translate(335 315) rotate(45)" d="M0 0C-40 -40 -40 -99 0 -133C40 -99 40 -40 0 0Z"/>
+  <path fill="#587a5f" transform="translate(326 202) rotate(-43)" d="M0 0C-36 -36 -36 -89 0 -119C36 -89 36 -36 0 0Z"/>
+  <path fill="#8aa389" transform="translate(326 220) rotate(43)" d="M0 0C-36 -36 -36 -89 0 -119C36 -89 36 -36 0 0Z"/>
+  <circle cx="393" cy="720" r="15" fill="#ff7a5c"/>
+  <circle cx="422" cy="684" r="11" fill="#ff7a5c"/>
+  <circle cx="283" cy="432" r="14" fill="#ff7a5c"/>
+  <circle cx="258" cy="396" r="10" fill="#ff7a5c"/>
+  <circle cx="311" cy="90" r="13" fill="#ff7a5c"/>
+</svg>

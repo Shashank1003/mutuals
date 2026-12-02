@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" preserveAspectRatio="none">
+  <!-- Dusk's dunes. They stretch to fit the screen. -->
+  <path fill="#676278" d="M0 150C220 10 420 20 650 140S1080 290 1280 150S1510 60 1600 90V400H0Z"/>
+  <path fill="#544f63" d="M0 250C180 290 330 330 560 250S960 90 1180 190S1470 330 1600 230V400H0Z"/>
+  <path fill="#3d3a47" d="M0 340C260 230 470 270 720 330S1200 370 1600 290V400H0Z"/>
+</svg>

@@ -41,7 +41,7 @@ export function CurrentUpload({ onRemoved }: CurrentUploadProps) {
         description={`To upload something else, remove ${isSingle ? "this file" : "these files"} first.`}
         className="text-center"
       />
-      <div className="rounded-3xl border bg-card p-3 text-card-foreground shadow-2xl">
+      <div className="rounded-3xl border bg-card p-3 text-card-foreground shadow-panel">
         <div
           role="group"
           aria-label="Uploaded file"
@@ -91,7 +91,7 @@ export function CurrentUpload({ onRemoved }: CurrentUploadProps) {
 
         <Link
           href="/categories"
-          className="group mt-3 flex h-12 items-center justify-center gap-2 rounded-2xl bg-primary px-4 font-semibold text-primary-foreground transition-colors hover:bg-accent"
+          className="group mt-3 flex h-12 items-center justify-center gap-2 rounded-2xl bg-pop px-4 font-semibold text-pop-foreground transition-colors hover:bg-pop-soft"
         >
           View your connections
           <svg

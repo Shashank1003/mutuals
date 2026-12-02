@@ -28,7 +28,7 @@ export function UploadFormView({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border bg-card p-3 text-card-foreground shadow-2xl"
+      className="rounded-3xl border bg-card p-3 text-card-foreground shadow-panel"
     >
       {/* Stops the file from being changed while it's being read. */}
       <fieldset disabled={isReading} className="min-w-0">
@@ -52,7 +52,7 @@ export function UploadFormView({
       <button
         type="submit"
         disabled={!file || isReading}
-        className="mt-3 h-12 w-full cursor-pointer rounded-2xl bg-primary font-semibold text-primary-foreground transition-colors hover:bg-accent disabled:pointer-events-none disabled:opacity-50"
+        className="mt-3 h-12 w-full cursor-pointer rounded-2xl bg-pop font-semibold text-pop-foreground transition-colors hover:bg-pop-soft disabled:pointer-events-none disabled:opacity-50"
       >
         {isReading ? "Reading file…" : "Submit"}
       </button>

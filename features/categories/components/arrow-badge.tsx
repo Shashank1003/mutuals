@@ -15,7 +15,7 @@ export function ArrowBadge({ direction }: ArrowBadgeProps) {
   return (
     <span
       aria-hidden="true"
-      className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-background text-primary transition-colors duration-300 group-hover:border-transparent group-hover:bg-primary-foreground group-hover:text-accent"
+      className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-background text-primary transition-colors duration-300 group-hover:border-transparent group-hover:bg-pop-foreground group-hover:text-pop-soft"
     >
       <ArrowIcon
         direction={direction}

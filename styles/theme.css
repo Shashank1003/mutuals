@@ -1,9 +1,8 @@
 /*
  * Design tokens: the single source of truth for the app's look.
- * The app is dark only.
  *
  * To add a color:
- *   1. Set its value in :root.
+ *   1. Set its value in every theme, or once for all of them, like --pop.
  *   2. Expose it in the theme block below as --color-<name>.
  * It is then available as bg-<name>, text-<name>, border-<name> and so on.
  *
@@ -12,9 +11,33 @@
  * is slightly too vivid for an exact hex value.
  *
  * A "-foreground" color is for content placed on top of its matching color.
+ * --primary-foreground is also used on top of --accent, and --pop-foreground on
+ * top of --pop-soft.
+ *
+ * To add a theme, add its colors here, its background to backgrounds.css, and
+ * its name to lib/themes.ts. [data-theme] works on any element, so the theme
+ * menu can preview them. --card and --muted can be see-through, but
+ * --background and --popover can't, because they cover what's behind them.
  */
 
-:root {
+/*
+ * --pop fills the main buttons, and --pop-soft is its lighter companion. Unless
+ * a theme sets its own, they match its main colors. This must come first, so
+ * themes can change them.
+ */
+:root,
+[data-theme] {
+  --pop: var(--primary);
+  --pop-soft: var(--accent);
+  --pop-foreground: var(--primary-foreground);
+
+  /* Shown next to --pop in the theme menu's previews. */
+  --swatch: var(--accent);
+}
+
+/* Coral, the default: warm and cozy. */
+:root,
+[data-theme="coral"] {
   color-scheme: dark;
 
   /* Warm near-black surfaces. */
@@ -23,6 +46,8 @@
 
   --card: oklch(0.195 0.014 350); /* Dark plum, #1a1216 */
   --card-foreground: oklch(0.965 0.008 60); /* Warm off-white, #f8f2ee */
+
+  --popover: oklch(0.195 0.014 350); /* Dark plum, #1a1216 */
 
   --muted: oklch(0.245 0.016 350); /* Plum charcoal, #271d21 */
   --muted-foreground: oklch(0.74 0.018 20); /* Rosy gray, #b6a7a6 */
@@ -40,6 +65,218 @@
 
   --border: oklch(0.31 0.018 350); /* Plum gray, #382d32 */
   --ring: oklch(0.86 0.09 65); /* Peach, #fbc592 */
+
+  --panel-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+/* Aurora: northern lights over glassy night-blue panels. */
+[data-theme="aurora"] {
+  color-scheme: dark;
+
+  --background: oklch(0.145 0.03 258);
+  --foreground: oklch(0.975 0.01 200);
+
+  --card: oklch(0.17 0.04 255 / 0.72);
+  --card-foreground: oklch(0.975 0.01 200);
+
+  --popover: oklch(0.19 0.04 255);
+
+  --muted: oklch(0.27 0.05 250 / 0.72);
+  --muted-foreground: oklch(0.84 0.03 220);
+
+  /* Icy mint that turns violet. */
+  --primary: oklch(0.88 0.16 170);
+  --primary-foreground: oklch(0.17 0.05 260);
+  --accent: oklch(0.8 0.13 300);
+
+  --success: oklch(0.87 0.17 150);
+  --success-foreground: oklch(0.18 0.04 160);
+
+  --danger: oklch(0.8 0.125 5);
+  --danger-foreground: oklch(0.18 0.04 5);
+
+  --border: oklch(0.8 0.09 205 / 0.24);
+  --ring: oklch(0.8 0.13 300);
+
+  --panel-shadow: 0 30px 80px -20px oklch(0.1 0.04 260 / 0.8);
+}
+
+/* Pearl: frosted white panels on iridescent silk. */
+[data-theme="pearl"] {
+  color-scheme: light;
+
+  --background: oklch(0.982 0.007 305);
+  --foreground: oklch(0.22 0.06 285);
+
+  --card: oklch(1 0 0 / 0.72);
+  --card-foreground: oklch(0.22 0.06 285);
+
+  --popover: oklch(0.995 0.003 305);
+
+  --muted: oklch(0.96 0.02 295 / 0.8);
+  --muted-foreground: oklch(0.43 0.05 285);
+
+  /* Electric violet that turns magenta. */
+  --primary: oklch(0.45 0.25 280);
+  --primary-foreground: oklch(0.99 0.004 305);
+  --accent: oklch(0.45 0.2 335);
+
+  --success: oklch(0.42 0.11 160);
+  --success-foreground: oklch(0.99 0.01 160);
+
+  --danger: oklch(0.45 0.18 18);
+  --danger-foreground: oklch(0.99 0.01 18);
+
+  --border: oklch(0.5 0.08 290 / 0.2);
+  --ring: oklch(0.45 0.25 280);
+
+  --panel-shadow: 0 30px 70px -24px oklch(0.45 0.16 290 / 0.35);
+}
+
+/* Volt: true black and gray, with one electric color. */
+[data-theme="volt"] {
+  color-scheme: dark;
+
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.98 0 0);
+
+  --card: oklch(0.16 0 0);
+  --card-foreground: oklch(0.98 0 0);
+
+  --popover: oklch(0.16 0 0);
+
+  --muted: oklch(0.23 0 0);
+  --muted-foreground: oklch(0.75 0 0);
+
+  /* Electric lime that fades to near-white. */
+  --primary: oklch(0.92 0.22 124);
+  --primary-foreground: oklch(0.14 0.03 124);
+  --accent: oklch(0.97 0.08 118);
+
+  --success: oklch(0.85 0.16 160);
+  --success-foreground: oklch(0.16 0.03 160);
+
+  --danger: oklch(0.74 0.18 22);
+  --danger-foreground: oklch(0.16 0.03 22);
+
+  --border: oklch(0.3 0 0);
+  --ring: oklch(0.97 0.08 118);
+
+  --panel-shadow: 0 30px 80px -30px oklch(0.92 0.22 124 / 0.25);
+}
+
+/*
+ * Dusk, Grove and Tide each have two quiet colors, and --pop is from the
+ * opposite side of the color wheel. Keep --pop for buttons and small details,
+ * so it stands out. Grove's and Tide's are too light for text.
+ */
+
+/* Dusk: charcoal #28282d, dusty purple #676278 and gold #f2c144. */
+[data-theme="dusk"] {
+  color-scheme: dark;
+
+  --background: #28282d;
+  --foreground: #f6f3fa;
+
+  --card: #35333d;
+  --card-foreground: #f6f3fa;
+
+  --popover: #35333d;
+
+  --muted: #454250;
+  --muted-foreground: #d0cadd;
+
+  --primary: #cbc2e3;
+  --primary-foreground: #28282d;
+  --accent: #f2c144;
+
+  --pop: #f2c144;
+  --pop-soft: #f9dc8c;
+  --pop-foreground: #28282d;
+  --swatch: #676278;
+
+  --success: #93dfb6;
+  --success-foreground: #14261d;
+
+  --danger: #ffa5b1;
+  --danger-foreground: #2d1418;
+
+  --border: #5a5669;
+  --ring: #f2c144;
+
+  --panel-shadow: 0 30px 70px -24px rgb(16 15 20 / 0.7);
+}
+
+/* Grove: cream #f1ece1, forest green #2f543a and coral #ff7a5c. */
+[data-theme="grove"] {
+  color-scheme: light;
+
+  --background: #f1ece1;
+  --foreground: #1c3325;
+
+  --card: #fbf8f1;
+  --card-foreground: #1c3325;
+
+  --popover: #fbf8f1;
+
+  --muted: #e5e7d7;
+  --muted-foreground: #455548;
+
+  --primary: #2f543a;
+  --primary-foreground: #fbf8f1;
+  --accent: #94301a;
+
+  --pop: #ff7a5c;
+  --pop-soft: #ffa38a;
+  --pop-foreground: #14261a;
+  --swatch: #2f543a;
+
+  --success: #1d5c3d;
+  --success-foreground: #fbf8f1;
+
+  --danger: #9a1f3c;
+  --danger-foreground: #fbf8f1;
+
+  --border: #cfcdb9;
+  --ring: #2f543a;
+
+  --panel-shadow: 0 30px 70px -28px rgb(47 84 58 / 0.35);
+}
+
+/* Tide: sand #ece4ce, navy #1f324d and tangerine #fa8623. */
+[data-theme="tide"] {
+  color-scheme: light;
+
+  --background: #ece4ce;
+  --foreground: #16253a;
+
+  --card: #f8f3e6;
+  --card-foreground: #16253a;
+
+  --popover: #f8f3e6;
+
+  --muted: #e3e2d6;
+  --muted-foreground: #3d4a5d;
+
+  --primary: #1f324d;
+  --primary-foreground: #f8f3e6;
+  --accent: #783305;
+
+  --pop: #fa8623;
+  --pop-soft: #ffb066;
+  --pop-foreground: #14233a;
+  --swatch: #1f324d;
+
+  --success: #1b5641;
+  --success-foreground: #f8f3e6;
+
+  --danger: #931c30;
+  --danger-foreground: #f8f3e6;
+
+  --border: #cfc6ac;
+  --ring: #1f324d;
+
+  --panel-shadow: 0 30px 70px -28px rgb(31 50 77 / 0.35);
 }
 
 /* `inline` makes utilities point straight at the variables above. */
@@ -52,17 +289,33 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
+  --color-pop: var(--pop);
+  --color-pop-soft: var(--pop-soft);
+  --color-pop-foreground: var(--pop-foreground);
+  --color-swatch: var(--swatch);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-danger: var(--danger);
   --color-danger-foreground: var(--danger-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
+
+  --shadow-panel: var(--panel-shadow);
+
+  --animate-menu-open: menu-open 200ms ease-out;
+
+  @keyframes menu-open {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem) scale(0.98);
+    }
+  }
 
   /*
    * Avatars. Each one sets its own --avatar-hue, from 0 to 359. These can't be

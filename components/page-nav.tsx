@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { BackButton } from "./back-button";
-import { PageGlow } from "./page-glow";
+import { PageBackground } from "./page-background";
 
 export interface Breadcrumb {
   label: string;
@@ -29,7 +29,7 @@ interface PageNavProps {
  *
  * If the row's height or position changes, update these too:
  *   - The space for it below.
- *   - PageGlow's position below, which moves it back to the top of the screen.
+ *   - PageBackground's position below, which moves it back to the top of the screen.
  *   - `scroll-padding-top` in styles/base.css.
  */
 export function PageNav({ parents = [], current }: PageNavProps) {
@@ -42,7 +42,7 @@ export function PageNav({ parents = [], current }: PageNavProps) {
           aria-hidden="true"
           className="absolute inset-0 -z-10 overflow-clip bg-background mask-b-from-80%"
         >
-          <PageGlow className="absolute -top-16" />
+          <PageBackground isCalm className="absolute -top-16" />
         </div>
         <div className="pointer-events-auto mx-auto flex max-w-2xl items-center text-sm sm:gap-6">
           <BackButton fallbackHref={parents.at(-1)?.href ?? "/"} />

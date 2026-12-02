@@ -1,0 +1,473 @@
+/*
+ * Each theme's background. PageBackground has the layers, from back to front:
+ * back, drift-1, drift-2 and front. Layers are hidden unless a theme uses them.
+ *
+ * Text sits on top, so keep it easy to read. --column covers the part behind
+ * PageShell's content, so themes can calm it. It's the whole screen on phones.
+ * Pages with a lot of text use [data-background="calm"], which has a wider
+ * column, and should be calmer. Only animate `transform` and
+ * `opacity`, because other properties can make scrolling slow.
+ */
+@layer components {
+  [data-layer] {
+    position: absolute;
+    display: none;
+  }
+
+  /* Half of PageShell's width, plus 1rem. */
+  [data-background] {
+    isolation: isolate;
+    --half: 15rem;
+    --fade: 12rem;
+    --column: linear-gradient(
+      90deg,
+      transparent calc(50% - var(--half) - var(--fade)),
+      #000 calc(50% - var(--half)) calc(50% + var(--half)),
+      transparent calc(50% + var(--half) + var(--fade))
+    );
+  }
+
+  [data-background="calm"] {
+    --half: 22rem;
+  }
+
+  /* Coral: a soft glow. */
+  :root[data-theme="coral"],
+  :root:not([data-theme]) {
+    [data-background] {
+      background: radial-gradient(
+        44rem 30rem at 50% 40%,
+        color-mix(in oklab, var(--primary) 25%, transparent),
+        transparent 70%
+      );
+    }
+  }
+
+  /* Aurora: northern lights that slowly move above mountains. */
+  :root[data-theme="aurora"] {
+    [data-background] {
+      background: linear-gradient(
+        var(--background) 4rem,
+        oklch(0.17 0.05 265) 45%,
+        oklch(0.22 0.06 225)
+      );
+    }
+
+    /* Stars. The sizes don't divide evenly, so the pattern is hard to spot. */
+    [data-layer="back"] {
+      display: block;
+      inset: 4rem 0 20%;
+      background:
+        radial-gradient(1px 1px at 31px 47px, #fff, transparent) 0 0 / 173px
+          181px,
+        radial-gradient(1px 1px at 97px 139px, #fffa, transparent) 0 0 / 211px
+          197px,
+        radial-gradient(1.5px 1.5px at 151px 83px, #cfefff, transparent) 0 0 /
+          307px 283px,
+        radial-gradient(1px 1px at 61px 211px, #fff8, transparent) 0 0 / 139px
+          241px;
+      mask-image: linear-gradient(transparent, #000 20%, #000 50%, transparent);
+      animation: twinkle 7s ease-in-out infinite alternate;
+    }
+
+    [data-layer^="drift"] {
+      display: block;
+      left: 50%;
+      width: max(126%, 88rem);
+      aspect-ratio: 2;
+      background: url("/backgrounds/aurora.webp") center / 100% 100%;
+    }
+
+    [data-layer="drift-1"] {
+      top: 2%;
+      opacity: 0.8;
+      transform: translateX(-50%);
+      animation: aurora-near 26s ease-in-out infinite alternate;
+    }
+
+    [data-layer="drift-2"] {
+      top: -8%;
+      opacity: 0.35;
+      transform: translateX(-50%) scaleX(-1.15);
+      animation: aurora-far 38s ease-in-out infinite alternate;
+    }
+
+    [data-layer="front"] {
+      display: block;
+      inset: auto 0 0;
+      height: 24%;
+      background: url("/backgrounds/ridge.svg") bottom / max(100%, 60rem) 100%
+        no-repeat;
+    }
+
+    /* Dims the lights behind the text. */
+    [data-background]::before,
+    [data-background]::after {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      content: "";
+      background: var(--background);
+      opacity: 0.1;
+      mask-image: var(--column);
+    }
+
+    [data-background="calm"]::before {
+      opacity: 0.45;
+    }
+
+    /*
+     * "darken" means nothing can be brighter than this color. Only the
+     * brightest lights change, so the rest keep their colors.
+     */
+    [data-background]::after {
+      background: #1c4b5c;
+      opacity: 1;
+      mix-blend-mode: darken;
+    }
+
+    /*
+     * Phones only show part of the image, so this moves the best parts into
+     * view, above and below the home page's card. They're dimmed more, so the
+     * rays keep their detail.
+     */
+    @media (width < 40rem) {
+      [data-background]::before {
+        opacity: 0.5;
+      }
+
+      [data-layer="drift-1"] {
+        top: -20%;
+        left: 18%;
+      }
+
+      [data-layer="drift-2"] {
+        top: 22%;
+        left: 110%;
+      }
+    }
+  }
+
+  /* Pearl: silk that slowly ripples. */
+  :root[data-theme="pearl"] {
+    [data-layer="drift-1"] {
+      display: block;
+      inset: -6%;
+      background: url("/backgrounds/pearl.webp") center / cover;
+      animation: silk 32s ease-in-out infinite alternate;
+    }
+  }
+
+  /* Volt: a grid of dots, lit from above. */
+  :root[data-theme="volt"] {
+    [data-layer="back"] {
+      display: block;
+      inset: 0;
+      background: radial-gradient(
+        40rem 26rem at 50% 4rem,
+        color-mix(in oklab, var(--primary) 16%, transparent),
+        transparent
+      );
+    }
+
+    [data-layer="front"] {
+      display: block;
+      inset: 0;
+      background: radial-gradient(
+        60rem 42rem at 50% 4rem,
+        color-mix(in oklab, var(--primary) 75%, transparent),
+        oklch(1 0 0 / 0.14) 70%
+      );
+      /* Leaves out the dots behind the text. */
+      mask:
+        radial-gradient(1px 1px, #000 70%, transparent) center top / 24px 24px,
+        var(--column);
+      mask-composite: subtract;
+    }
+
+    /* There's less text here, so keep faint dots behind it. */
+    [data-background="full"]::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: radial-gradient(1px 1px, oklch(1 0 0 / 0.14) 70%, transparent)
+        center top / 24px 24px;
+      mask-image: var(--column);
+    }
+  }
+
+  /*
+   * Dusk, Grove and Tide have bold shapes at the sides. This fades them behind
+   * the text, over a shorter distance so it doesn't cut into them.
+   */
+  :root:is([data-theme="dusk"], [data-theme="grove"], [data-theme="tide"]) {
+    [data-background] {
+      --fade: 7rem;
+    }
+
+    [data-background]::after {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      content: "";
+      background: var(--background);
+      opacity: 0.8;
+      mask-image: var(--column);
+    }
+
+    [data-background="calm"]::after {
+      opacity: 0.9;
+    }
+  }
+
+  /* Dusk: a gold moon above drifting dunes. */
+  :root[data-theme="dusk"] {
+    [data-background] {
+      background: linear-gradient(var(--background) 4rem, #4a4756);
+    }
+
+    /* Dusk's shapes are dark, so they don't need to fade as much. */
+    [data-background]::after {
+      opacity: 0.5;
+    }
+
+    [data-background="calm"]::after {
+      opacity: 0.6;
+    }
+
+    [data-layer="back"] {
+      display: block;
+      top: 0;
+      /* The moon is just past where the calm column ends, so it isn't faded. */
+      left: calc(50% + 21rem);
+      width: 26rem;
+      aspect-ratio: 1;
+      /* The moon is 10rem wide, and the rest is its glow. */
+      background: radial-gradient(
+        closest-side,
+        var(--pop) 4.95rem,
+        rgb(242 193 68 / 0.22) 5rem,
+        transparent
+      );
+    }
+
+    /* There's no room beside the text, so it's a soft glow instead. */
+    @media (width < 72rem) {
+      [data-layer="back"] {
+        top: -2rem;
+        right: -10rem;
+        left: auto;
+        width: 32rem;
+        background: radial-gradient(
+          closest-side,
+          rgb(242 193 68 / 0.28),
+          transparent
+        );
+      }
+    }
+
+    [data-layer^="drift"] {
+      display: block;
+      inset: auto -12% 0;
+      background: url("/backgrounds/dunes.svg") bottom / 100% 100% no-repeat;
+    }
+
+    [data-layer="drift-1"] {
+      height: 46%;
+      opacity: 0.5;
+      transform: scaleX(-1);
+      animation: dunes-far 44s ease-in-out infinite alternate;
+    }
+
+    [data-layer="drift-2"] {
+      height: 30%;
+      animation: dunes-near 32s ease-in-out infinite alternate;
+    }
+  }
+
+  /* Grove: leafy branches that sway. */
+  :root[data-theme="grove"] {
+    [data-layer^="drift"] {
+      display: block;
+      height: min(82%, 52rem);
+      aspect-ratio: 0.6;
+      background: url("/backgrounds/sprig.svg") center / contain no-repeat;
+      transform-origin: 50% 100%;
+    }
+
+    [data-layer="drift-1"] {
+      bottom: -5%;
+      left: -3rem;
+      transform: rotate(8deg);
+      animation: sway-left 18s ease-in-out infinite alternate;
+    }
+
+    [data-layer="drift-2"] {
+      right: -3rem;
+      bottom: -18%;
+      transform: rotate(-10deg) scaleX(-1);
+      animation: sway-right 23s ease-in-out infinite alternate;
+    }
+
+    /* Phones have text in front of the branches, so they're smaller and softer. */
+    @media (width < 40rem) {
+      [data-layer^="drift"] {
+        height: 46%;
+      }
+
+      [data-layer="drift-1"] {
+        left: -6rem;
+      }
+
+      [data-layer="drift-2"] {
+        right: -6rem;
+        bottom: -8%;
+      }
+
+      [data-background="calm"]::after {
+        opacity: 0.94;
+      }
+    }
+  }
+
+  /* Tide: ripples around a tangerine sun. */
+  :root[data-theme="tide"] {
+    [data-layer="back"],
+    [data-layer^="drift"] {
+      display: block;
+      aspect-ratio: 1;
+      border-radius: 50%;
+    }
+
+    [data-layer="back"] {
+      right: -9rem;
+      bottom: -9rem;
+      width: 24rem;
+      background: var(--pop);
+    }
+
+    [data-layer^="drift"] {
+      width: 84rem;
+      background: repeating-radial-gradient(
+        circle,
+        transparent 0 46px,
+        var(--primary) 47px 48px,
+        transparent 49px 50px
+      );
+    }
+
+    /* Has the same center as the sun, and leaves a gap around it. */
+    [data-layer="drift-1"] {
+      right: -39rem;
+      bottom: -39rem;
+      mask-image: radial-gradient(
+        circle closest-side,
+        transparent 13rem,
+        #000 14rem,
+        transparent
+      );
+      animation: ripple 20s ease-in-out infinite alternate;
+    }
+
+    [data-layer="drift-2"] {
+      top: -42rem;
+      left: -42rem;
+      opacity: 0.6;
+      mask-image: radial-gradient(circle closest-side, #000 30%, transparent);
+      animation: ripple 27s ease-in-out infinite alternate;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* Pausing isn't enough, because PageBackground would start them again. */
+    [data-layer] {
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+@keyframes aurora-near {
+  from {
+    opacity: 0.85;
+    transform: translateX(-53%) scaleY(0.96);
+  }
+  to {
+    opacity: 0.6;
+    transform: translateX(-46%) scaleY(1.06);
+  }
+}
+
+/* The same image, flipped. */
+@keyframes aurora-far {
+  from {
+    opacity: 0.2;
+    transform: translateX(-45%) scale(-1.15, 0.9);
+  }
+  to {
+    opacity: 0.5;
+    transform: translateX(-55%) scale(-1.15, 1.05);
+  }
+}
+
+@keyframes silk {
+  from {
+    transform: translate(-2%, 2%) scale(1);
+  }
+  to {
+    transform: translate(3%, -3%) scale(1.04);
+  }
+}
+
+@keyframes dunes-far {
+  from {
+    transform: translateX(-5%) scaleX(-1);
+  }
+  to {
+    transform: translateX(5%) scaleX(-1);
+  }
+}
+
+@keyframes dunes-near {
+  from {
+    transform: translateX(5%);
+  }
+  to {
+    transform: translateX(-5%);
+  }
+}
+
+@keyframes sway-left {
+  from {
+    transform: rotate(5deg);
+  }
+  to {
+    transform: rotate(11deg);
+  }
+}
+
+@keyframes sway-right {
+  from {
+    transform: rotate(-13deg) scaleX(-1);
+  }
+  to {
+    transform: rotate(-7deg) scaleX(-1);
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
