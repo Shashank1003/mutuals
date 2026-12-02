@@ -11,7 +11,7 @@ export function UploadLink() {
   return (
     <Link
       href={hasUpload ? "/add-export" : "/"}
-      className="mt-4 flex h-12 items-center justify-center rounded-2xl bg-primary px-4 font-semibold text-primary-foreground transition-colors hover:bg-accent"
+      className="mt-4 flex h-12 items-center justify-center rounded-2xl bg-pop px-4 font-semibold text-pop-foreground transition-colors hover:bg-pop-soft"
     >
       Upload your file
     </Link>

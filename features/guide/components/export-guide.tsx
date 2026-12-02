@@ -148,7 +148,7 @@ function Step({ number, title, isImportant = false, children }: StepProps) {
             {title}
           </h3>
           {isImportant && (
-            <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-primary-foreground">
+            <span className="rounded-full bg-pop-soft px-2 py-0.5 text-xs font-semibold text-pop-foreground">
               Important
             </span>
           )}

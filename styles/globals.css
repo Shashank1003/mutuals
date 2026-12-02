@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./theme.css";
+@import "./backgrounds.css";
 @import "./base.css";
 
 /* Keep class names mentioned in docs and tooling out of the built CSS. */

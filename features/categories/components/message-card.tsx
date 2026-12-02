@@ -18,7 +18,7 @@ export function MessageCard({
   linkText,
 }: MessageCardProps) {
   return (
-    <div className="rounded-3xl border bg-card px-5 py-12 text-center text-card-foreground shadow-2xl sm:px-6 sm:py-16">
+    <div className="rounded-3xl border bg-card px-5 py-12 text-center text-card-foreground shadow-panel sm:px-6 sm:py-16">
       {title && <PageHeading className="mb-2">{title}</PageHeading>}
       <p className="text-muted-foreground">{message}</p>
       <Link

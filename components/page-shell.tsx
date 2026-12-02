@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 import { PageHeader } from "./headings";
-import { PageGlow } from "./page-glow";
+import { PageBackground } from "./page-background";
 
 interface PageShellProps {
   /** Usually PageNav. Leave this out if the content includes it. */
@@ -45,7 +45,7 @@ export function PageShell({
 
         {children}
       </div>
-      <PageGlow className="fixed top-0 -z-10" />
+      <PageBackground isCalm={isWide} className="fixed top-0 -z-10" />
     </main>
   );
 }

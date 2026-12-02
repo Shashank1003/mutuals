@@ -1,8 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 
+import { Logo } from "./logo";
+import { ThemeMenu } from "./theme-menu";
+
 /**
- * The bar that's always at the top. Its logo always links to the home page.
+ * The bar that's always at the top. Its logo always links to the home page. The
+ * theme button is always on the right, and doesn't move the logo. The bar is
+ * above PageNav, so its menu is too.
  *
  * If the bar's height changes, update these too:
  *   - The space for it in PageShell.
@@ -11,20 +15,17 @@ import Link from "next/link";
  */
 export function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-center border-b bg-background px-4 sm:px-8 lg:justify-start">
+    <header className="fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-center border-b bg-background px-4 sm:px-8 lg:justify-start">
       <Link
         href="/"
+        aria-label="Mutuals home"
         className="flex min-h-11 items-center rounded-lg transition-opacity hover:opacity-80"
       >
-        <Image
-          src="/mutuals-logo.svg"
-          alt="Mutuals home"
-          width={502}
-          height={98}
-          loading="eager"
-          className="h-7 w-auto sm:h-8"
-        />
+        <Logo className="h-7 w-auto sm:h-8" />
       </Link>
+      <div className="absolute inset-y-0 right-4 flex items-center sm:right-8">
+        <ThemeMenu />
+      </div>
     </header>
   );
 }

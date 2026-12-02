@@ -8,10 +8,7 @@ const TITLE = "Page not found";
 
 export const metadata: Metadata = { title: TITLE };
 
-/**
- * Next.js's own version is white for people who use light mode, so the logo
- * would be hard to see.
- */
+/** Next.js's own version doesn't use the themes. */
 export default function NotFound() {
   return (
     <PageShell
